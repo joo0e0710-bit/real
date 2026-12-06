@@ -1,0 +1,1315 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026-2 기말고사 공부 계획표 (케로 에디션)</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Jua & Noto Sans KR -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <style>
+    /* ==========================================================================
+       1. THEME DESIGN TOKENS (KERO WARM THEME VS HIGH-CONTRAST MINIMALIST)
+       ========================================================================== */
+    :root {
+      --bg-page: #fff8e7;
+      --bg-surface: #ffffff;
+      --bg-sub: #fff2cc;
+      --bg-muted: #fafaf9;
+      --bg-done: #f0fdf4;
+      --bg-rest: #f1f5f9;
+      --bg-exam: #fff1f2;
+
+      --border-main: #f59e0b;
+      --border-soft: #fde68a;
+      --border-subtle: #e7e5e4;
+      --border-done: #86efac;
+      --border-exam: #fda4af;
+
+      --text-main: #292524;
+      --text-muted: #6b5e4c;
+      --accent-dark: #b45309;
+      --accent-primary: #f59e0b;
+
+      --shadow-sm: 0 4px 16px rgba(180, 83, 9, 0.08);
+      --font-display: 'Jua', 'Noto Sans KR', sans-serif;
+      --font-body: 'Noto Sans KR', sans-serif;
+    }
+
+    /* Minimalist Mode: Strictly Pure White (#ffffff) Background & Crisp Black (#000000) Text */
+    body.minimal-theme {
+      --bg-page: #ffffff;
+      --bg-surface: #ffffff;
+      --bg-sub: #ffffff;
+      --bg-muted: #ffffff;
+      --bg-done: #ffffff;
+      --bg-rest: #ffffff;
+      --bg-exam: #ffffff;
+
+      --border-main: #000000;
+      --border-soft: #222222;
+      --border-subtle: #222222;
+      --border-done: #000000;
+      --border-exam: #000000;
+
+      --text-main: #000000;
+      --text-muted: #000000;
+      --accent-dark: #000000;
+      --accent-primary: #000000;
+
+      --shadow-sm: none;
+      --font-display: 'Noto Sans KR', sans-serif;
+      --font-body: 'Noto Sans KR', sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      font-family: var(--font-body);
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .font-display {
+      font-family: var(--font-display);
+    }
+
+    .theme-surface {
+      background-color: var(--bg-surface);
+      border-color: var(--border-soft);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .theme-sub {
+      background-color: var(--bg-sub);
+      border-color: var(--border-soft);
+    }
+
+    .theme-accent-text {
+      color: var(--accent-dark);
+    }
+
+    .theme-muted-text {
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       2. PILL TOGGLE SLIDER SWITCH (KERO <-> MINIMALIST)
+       ========================================================================== */
+    .theme-switch-track {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      width: 146px;
+      height: 36px;
+      padding: 3px;
+      border-radius: 9999px;
+      background-color: #fff2cc;
+      border: 2px solid #f59e0b;
+      cursor: pointer;
+      user-select: none;
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    body.minimal-theme .theme-switch-track {
+      background-color: #ffffff;
+      border: 2px solid #000000;
+    }
+
+    .theme-switch-thumb {
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 68px;
+      height: 26px;
+      border-radius: 9999px;
+      background-color: #f59e0b;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+      transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.25s ease;
+    }
+
+    body.minimal-theme .theme-switch-thumb {
+      transform: translateX(68px);
+      background-color: #000000;
+    }
+
+    .theme-switch-label {
+      position: relative;
+      z-index: 1;
+      flex: 1;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 800;
+      line-height: 1;
+      transition: color 0.25s ease;
+    }
+
+    body:not(.minimal-theme) .label-kero { color: #ffffff; }
+    body:not(.minimal-theme) .label-minimal { color: #92400e; }
+    body.minimal-theme .label-kero { color: #000000; }
+    body.minimal-theme .label-minimal { color: #ffffff; }
+
+    /* ==========================================================================
+       3. SUBJECT COLOR CODING (KERO PASTEL VS MINIMALIST B&W)
+       ========================================================================== */
+    .subj-econ { background-color: #fef3c7; color: #92400e; border-color: #fcd34d; }
+    .subj-span { background-color: #ffe4e6; color: #9f1239; border-color: #fda4af; }
+    .subj-micro { background-color: #e0f2fe; color: #075985; border-color: #7dd3fc; }
+    .subj-ai { background-color: #ede9fe; color: #5b21b6; border-color: #c4b5fd; }
+    .subj-math { background-color: #d1fae5; color: #065f46; border-color: #6ee7b7; }
+    .subj-etc { background-color: #f3f4f6; color: #374151; border-color: #d1d5db; }
+
+    .bar-econ { background-color: #f59e0b; }
+    .bar-span { background-color: #f43f5e; }
+    .bar-micro { background-color: #0284c7; }
+    .bar-ai { background-color: #7c3aed; }
+    .bar-math { background-color: #059669; }
+    .bar-etc { background-color: #6b7280; }
+
+    body.minimal-theme .subj-econ,
+    body.minimal-theme .subj-span,
+    body.minimal-theme .subj-micro,
+    body.minimal-theme .subj-ai,
+    body.minimal-theme .subj-math,
+    body.minimal-theme .subj-etc {
+      background-color: #ffffff !important;
+      color: #000000 !important;
+      border-color: #000000 !important;
+    }
+
+    body.minimal-theme .bar-econ,
+    body.minimal-theme .bar-span,
+    body.minimal-theme .bar-micro,
+    body.minimal-theme .bar-ai,
+    body.minimal-theme .bar-math,
+    body.minimal-theme .bar-etc {
+      background-color: #000000 !important;
+    }
+
+    body.minimal-theme .kero-only {
+      display: none !important;
+    }
+
+    /* ==========================================================================
+       4. DAY CARD STATES & CALENDAR LAYOUT
+       ========================================================================== */
+    .day-card {
+      background-color: var(--bg-surface);
+      border: 2px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: opacity 0.2s ease, transform 0.15s ease;
+    }
+
+    .day-card.state-done {
+      background-color: var(--bg-done);
+      border-color: var(--border-done);
+    }
+
+    .day-card.state-rest {
+      background-color: var(--bg-rest);
+      border-color: var(--border-subtle);
+    }
+
+    .day-card.state-exam {
+      background-color: var(--bg-exam);
+      border-color: var(--border-exam);
+    }
+
+    .day-card.dimmed {
+      opacity: 0.25;
+    }
+
+    .task-card-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 7px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 7px 8px;
+      transition: opacity 0.2s ease;
+    }
+
+    .task-card-item.dimmed-task {
+      opacity: 0.35;
+    }
+
+    .overall-progress-fill {
+      background: linear-gradient(90deg, #f59e0b, #fb7185);
+      transition: width 0.3s ease;
+    }
+
+    body.minimal-theme .overall-progress-fill {
+      background: #000000;
+    }
+
+    .view-btn.active {
+      background-color: #f59e0b;
+      color: #ffffff;
+    }
+
+    body.minimal-theme .view-btn.active {
+      background-color: #000000;
+      color: #ffffff;
+    }
+
+    .filter-btn {
+      border: 1.5px solid var(--border-subtle);
+      background-color: var(--bg-surface);
+      color: var(--text-main);
+    }
+
+    .filter-btn.active {
+      background-color: #f59e0b;
+      color: #ffffff;
+      border-color: #d97706;
+    }
+
+    body.minimal-theme .filter-btn.active {
+      background-color: #000000;
+      color: #ffffff;
+      border-color: #000000;
+    }
+
+    [contenteditable="true"]:focus {
+      outline: 2px solid var(--border-main);
+      border-radius: 4px;
+    }
+
+    /* Kero Image Slot Hover Overlay */
+    .kero-slot {
+      position: relative;
+      border-radius: 14px;
+      border: 2px dashed var(--border-main);
+      background-color: var(--bg-sub);
+      overflow: hidden;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: var(--accent-dark);
+      flex-shrink: 0;
+      transition: transform 0.15s ease;
+    }
+
+    .kero-slot:hover {
+      transform: scale(1.03);
+    }
+
+    .kero-slot-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 700;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      opacity: 0;
+      transition: opacity 0.15s ease;
+    }
+
+    .kero-slot:hover .kero-slot-overlay {
+      opacity: 1;
+    }
+
+    @media print {
+      @page {
+        size: A4 landscape;
+        margin: 8mm;
+      }
+      body {
+        background: #ffffff !important;
+        padding: 0 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .theme-surface, .day-card {
+        box-shadow: none !important;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body class="pb-16">
+
+  <!-- Sticky Top Header -->
+  <header class="sticky top-0 z-30 theme-surface border-b-2 px-4 py-3 mb-5 no-print">
+    <div class="max-w-[1460px] mx-auto flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <span class="kero-only w-10 h-10 rounded-full theme-sub border-2 border-amber-500 flex items-center justify-center text-xl flex-shrink-0" aria-hidden="true">🦁</span>
+        <div>
+          <h1 class="font-display text-xl theme-accent-text leading-tight" contenteditable="true">2026-2 기말고사 공부 계획표</h1>
+          <p class="text-xs theme-muted-text mt-0.5" contenteditable="true">12/01(화) ~ 12/18(금) · 12/03·05·06 미진행 이월 및 12/04 경성변 20 기출 완료 반영</p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <!-- View Mode Toggle -->
+        <div class="inline-flex rounded-full p-0.5 border-2 theme-surface">
+          <button type="button" id="btnViewCalendar" class="view-btn active text-xs font-bold px-3.5 py-1.5 rounded-full transition">주간 달력형 (7열)</button>
+          <button type="button" id="btnViewAgenda" class="view-btn text-xs font-bold px-3.5 py-1.5 rounded-full transition">목록형 보기</button>
+        </div>
+
+        <!-- Pill Toggle Slider Switch (Kero <-> Minimalist) -->
+        <button type="button" id="btnThemeSlider" role="switch" aria-checked="false" aria-label="테마 전환 스위치" class="theme-switch-track" title="케로 테마 / 미니멀 테마 전환">
+          <span class="theme-switch-thumb"></span>
+          <span class="theme-switch-label label-kero">케로</span>
+          <span class="theme-switch-label label-minimal">미니멀</span>
+        </button>
+
+        <button type="button" id="btnPrint" class="text-xs font-bold px-3.5 py-2 rounded-full border-2 theme-surface hover:opacity-80 transition">인쇄 / PDF</button>
+        <button type="button" id="btnOpenReset" class="text-xs font-bold px-3.5 py-2 rounded-full border-2 border-rose-300 bg-rose-50 text-rose-700 hover:opacity-80 transition">초기 일정 복원</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-[1460px] mx-auto px-4 space-y-4">
+    <!-- Top Dashboard: Progress & Kero Cheer Board -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+      <!-- Left: Overall & Subject Progress (7 cols) -->
+      <div class="lg:col-span-7 theme-surface border-2 rounded-2xl p-4 sm:p-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <h2 class="font-display text-lg theme-accent-text">전체 학습 진행 현황</h2>
+          <div class="flex flex-wrap items-center gap-1.5 text-xs font-bold">
+            <span class="px-2.5 py-1 rounded-full border theme-sub">완료 <strong id="doneHoursText">8.7h</strong></span>
+            <span class="px-2.5 py-1 rounded-full border theme-sub">잔여 <strong id="remainHoursText">37.3h</strong></span>
+            <span class="px-2.5 py-1 rounded-full border theme-sub">총 <strong id="totalHoursText">46.0h</strong> (<strong id="overallPctText">19%</strong>)</span>
+          </div>
+        </div>
+
+        <!-- Overall Progress Bar -->
+        <div class="w-full h-3.5 rounded-full border theme-sub overflow-hidden mb-4">
+          <div id="overallProgressBar" class="overall-progress-fill h-full" style="width: 19%;"></div>
+        </div>
+
+        <!-- 5 Subject Mini Cards -->
+        <div id="subjectProgressGrid" class="grid grid-cols-2 sm:grid-cols-5 gap-2"></div>
+      </div>
+
+      <!-- Right: Kero Cheer Board & Memo (5 cols) -->
+      <div class="lg:col-span-5 theme-surface border-2 rounded-2xl p-4 sm:p-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <h2 class="font-display text-lg theme-accent-text">케로 응원 보드 & 메모</h2>
+          <div class="kero-only flex items-center gap-2 text-xs theme-muted-text no-print">
+            <label for="keroSizeSlider" class="font-bold">사진 크기</label>
+            <input type="range" id="keroSizeSlider" min="60" max="150" value="92" class="w-20 accent-amber-500 cursor-pointer" />
+            <strong id="keroSizeLabel" class="w-10 text-right">92px</strong>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap sm:flex-nowrap items-start gap-3">
+          <div id="keroSlotsContainer" class="kero-only flex items-center gap-2 flex-wrap sm:flex-nowrap"></div>
+          <div id="cheerMemoBox" contenteditable="true" class="flex-1 min-w-[180px] min-h-[92px] theme-sub border rounded-xl p-3 text-xs leading-relaxed"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Exam Timetable Banner & Subject Filter Bar -->
+    <section class="theme-surface border-2 rounded-2xl p-3.5 sm:px-5 space-y-2.5">
+      <div class="flex flex-wrap items-center gap-2 text-xs" contenteditable="true">
+        <strong class="font-display text-sm theme-accent-text mr-1">시험 시간표:</strong>
+        <span class="px-3 py-1 rounded-full border theme-sub font-semibold"><strong>12/14(월)</strong> 15:00 인공지능의 이해</span>
+        <span class="px-3 py-1 rounded-full border theme-sub font-semibold"><strong>12/16(수)</strong> 10:30 스페인어 · 13:30 경제성장과 경기변동 · 15:00 미시2</span>
+        <span class="px-3 py-1 rounded-full border theme-sub font-semibold"><strong>12/18(금)</strong> 09:00 인문사회기초수학 (예상)</span>
+      </div>
+
+      <div id="filterBar" class="flex flex-wrap items-center gap-1.5 pt-2.5 border-t border-amber-200/70 no-print">
+        <span class="text-xs font-extrabold theme-muted-text mr-1">과목 필터:</span>
+        <button type="button" class="filter-btn active text-xs font-bold px-3 py-1 rounded-full transition" data-filter="ALL">전체</button>
+        <button type="button" class="filter-btn text-xs font-bold px-3 py-1 rounded-full transition" data-filter="스페인어">스페인어</button>
+        <button type="button" class="filter-btn text-xs font-bold px-3 py-1 rounded-full transition" data-filter="경제성장과 경기변동">경제성장과 경기변동</button>
+        <button type="button" class="filter-btn text-xs font-bold px-3 py-1 rounded-full transition" data-filter="미시2">미시2</button>
+        <button type="button" class="filter-btn text-xs font-bold px-3 py-1 rounded-full transition" data-filter="인공지능의 이해">인공지능의 이해</button>
+        <button type="button" class="filter-btn text-xs font-bold px-3 py-1 rounded-full transition" data-filter="인문사회기초수학">인문사회기초수학</button>
+      </div>
+    </section>
+
+    <!-- Main 3-Week Schedule Container -->
+    <div id="scheduleRoot" class="space-y-5"></div>
+  </main>
+
+  <!-- Custom Reset Confirmation Modal (No window.confirm used) -->
+  <div id="resetModal" class="fixed inset-0 z-50 bg-black/50 hidden items-center justify-center p-4 no-print">
+    <div class="bg-white border-2 border-black rounded-2xl max-w-sm w-full p-5 text-black shadow-xl">
+      <h3 class="font-display text-lg mb-2">초기 일정 복원</h3>
+      <p class="text-xs leading-relaxed mb-4">
+        수정한 모든 내용과 체크 표시, 업로드한 이미지를 <strong>12/03·05·06 미진행 이월 및 12/04 완료</strong>가 반영된 최신 계획표로 되돌릴까요?
+      </p>
+      <div class="flex justify-end gap-2">
+        <button type="button" id="btnCancelReset" class="text-xs font-bold px-3.5 py-2 rounded-full border border-black bg-white text-black">취소</button>
+        <button type="button" id="btnConfirmReset" class="text-xs font-bold px-3.5 py-2 rounded-full bg-black text-white">복원하기</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var STORAGE_KEY = 'kero_finals_2026_2_v6';
+
+      var SUBJECT_STYLES = {
+        '경제성장과 경기변동': { short: '경성변', badge: 'subj-econ', bar: 'bar-econ' },
+        '스페인어': { short: '스페인어', badge: 'subj-span', bar: 'bar-span' },
+        '미시2': { short: '미시2', badge: 'subj-micro', bar: 'bar-micro' },
+        '인공지능의 이해': { short: '인공지능', badge: 'subj-ai', bar: 'bar-ai' },
+        '인문사회기초수학': { short: '기초수학', badge: 'subj-math', bar: 'bar-math' },
+        '기타': { short: '기타', badge: 'subj-etc', bar: 'bar-etc' }
+      };
+
+      var TRACKED_SUBJECTS = [
+        '스페인어',
+        '경제성장과 경기변동',
+        '미시2',
+        '인공지능의 이해',
+        '인문사회기초수학'
+      ];
+
+      function getKeroMascotDataUri() {
+        var svg = [
+          '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">',
+          '<rect width="120" height="120" rx="20" fill="#fef3c7"/>',
+          '<path d="M18 58 C4 42, 8 24, 28 36 C20 44, 22 52, 30 56 Z" fill="#ffffff" stroke="#d97706" stroke-width="2.5"/>',
+          '<path d="M102 58 C116 42, 112 24, 92 36 C100 44, 98 52, 90 56 Z" fill="#ffffff" stroke="#d97706" stroke-width="2.5"/>',
+          '<ellipse cx="36" cy="30" rx="11" ry="14" transform="rotate(-22 36 30)" fill="#fbbf24" stroke="#b45309" stroke-width="2.5"/>',
+          '<ellipse cx="84" cy="30" rx="11" ry="14" transform="rotate(22 84 30)" fill="#fbbf24" stroke="#b45309" stroke-width="2.5"/>',
+          '<circle cx="60" cy="64" r="34" fill="#fbbf24" stroke="#b45309" stroke-width="2.5"/>',
+          '<ellipse cx="60" cy="72" rx="16" ry="12" fill="#fef9c3"/>',
+          '<circle cx="47" cy="57" r="4.5" fill="#292524"/>',
+          '<circle cx="73" cy="57" r="4.5" fill="#292524"/>',
+          '<circle cx="48.5" cy="55.5" r="1.5" fill="#ffffff"/>',
+          '<circle cx="74.5" cy="55.5" r="1.5" fill="#ffffff"/>',
+          '<ellipse cx="60" cy="66" rx="4" ry="3" fill="#451a03"/>',
+          '<path d="M53 73 Q60 80 67 73" fill="none" stroke="#451a03" stroke-width="2.5" stroke-linecap="round"/>',
+          '<circle cx="38" cy="68" r="5" fill="#fda4af" opacity="0.75"/>',
+          '<circle cx="82" cy="68" r="5" fill="#fda4af" opacity="0.75"/>',
+          '</svg>'
+        ].join('');
+        return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+      }
+
+      function createDefaultData() {
+        return {
+          theme: 'kero',
+          viewMode: 'calendar',
+          filter: 'ALL',
+          keroSize: 92,
+          keroImages: [getKeroMascotDataUri(), '', ''],
+          memo: '12/05~06 주말 이월분을 12/07(월)부터 깔끔하게 재배치했어! 월~목은 스페인어·미시2 집중, 금~일은 인공지능·경성변 마무리 후 시험 주간 완벽 대비하자!',
+          weeks: [
+            {
+              title: '1주차 · 기출 2회분 완료 & 주말 이월 반영 (12/01 ~ 12/06)',
+              leadingLabels: ['11/30 (월) 이전'],
+              trailingLabels: [],
+              days: [
+                {
+                  date: '12/01 (화)',
+                  status: '완료',
+                  note: '완료 기록 반영',
+                  tasks: [
+                    { subject: '경제성장과 경기변동', text: '[경제성장과 경기변동] 25 기출 전반부 풀이 및 개념 정리', hours: 2.0, done: true }
+                  ]
+                },
+                {
+                  date: '12/02 (수)',
+                  status: '완료',
+                  note: '스페인어 13과 1/3 완료',
+                  tasks: [
+                    { subject: '경제성장과 경기변동', text: '[경제성장과 경기변동] 25 기출 후반부 완료 (총 4h 완수)', hours: 2.0, done: true },
+                    { subject: '스페인어', text: '[스페인어] 13과 학습 1/3 완료', hours: 0.7, done: true }
+                  ]
+                },
+                {
+                  date: '12/03 (목)',
+                  status: '미진행(이월)',
+                  isRest: true,
+                  note: '공부 미진행 (0h) → 이후 일정으로 이월',
+                  tasks: []
+                },
+                {
+                  date: '12/04 (금)',
+                  status: '완료',
+                  note: '경성변 20 기출 완료 반영',
+                  tasks: [
+                    { subject: '경제성장과 경기변동', text: '[경제성장과 경기변동] 20 기출 전체 풀이 및 오답 정리 완료', hours: 4.0, done: true }
+                  ]
+                },
+                {
+                  date: '12/05 (토)',
+                  status: '미진행(이월)',
+                  isRest: true,
+                  note: '공부 미진행 (0h) → 12/07(월)부터 재분배 반영',
+                  tasks: []
+                },
+                {
+                  date: '12/06 (일)',
+                  status: '미진행(이월)',
+                  isRest: true,
+                  note: '공부 미진행 (0h) → 12/07(월)부터 재분배 반영',
+                  tasks: []
+                }
+              ]
+            },
+            {
+              title: '2주차 · 스페인어 완강 & 인공지능·경성변·미시2 집중 (12/07 ~ 12/13)',
+              leadingLabels: [],
+              trailingLabels: [],
+              days: [
+                {
+                  date: '12/07 (월)',
+                  status: '진행예정',
+                  note: '평일 집중 학습 (4.0h)',
+                  tasks: [
+                    { subject: '스페인어', text: '[스페인어] 13과 나머지 2/3 완료(1.3h) + 14과 전반부(0.7h)', hours: 2.0, done: false },
+                    { subject: '미시2', text: '[미시2] 6과 이론 복습 및 연습문제 풀이', hours: 2.0, done: false }
+                  ]
+                },
+                {
+                  date: '12/08 (화)',
+                  status: '진행예정',
+                  note: '평일 집중 학습 (4.0h)',
+                  tasks: [
+                    { subject: '스페인어', text: '[스페인어] 14과 후반부 완료(1.3h) + 15과 전반부(0.7h)', hours: 2.0, done: false },
+                    { subject: '미시2', text: '[미시2] 7과 이론 복습 및 연습문제 풀이', hours: 2.0, done: false }
+                  ]
+                },
+                {
+                  date: '12/09 (수)',
+                  status: '진행예정',
+                  note: '평일 집중 학습 (4.0h)',
+                  tasks: [
+                    { subject: '스페인어', text: '[스페인어] 15과 후반부 완료(1.3h) + 16과 전반부(0.7h)', hours: 2.0, done: false },
+                    { subject: '미시2', text: '[미시2] 8과 이론 복습 및 연습문제 풀이', hours: 2.0, done: false }
+                  ]
+                },
+                {
+                  date: '12/10 (목)',
+                  status: '진행예정',
+                  note: '스페인어 전 범위 1회독 완료!',
+                  tasks: [
+                    { subject: '스페인어', text: '[스페인어] 16과 후반부 완료(1.3h) + 17과 완강(2.0h)', hours: 3.3, done: false },
+                    { subject: '경제성장과 경기변동', text: '[경제성장과 경기변동] 19 기출 도입·문제 훑어보기', hours: 0.7, done: false }
+                  ]
+                },
+                {
+                  date: '12/11 (금)',
+                  status: '진행예정',
+                  note: '평일 집중 학습 (4.0h)',
+                  tasks: [
+                    { subject: '경제성장과 경기변동', text: '[경제성장과 경기변동] 19 기출 이어서 풀이', hours: 2.0, done: false },
+                    { subject: '인공지능의 이해', text: '[인공지능의 이해] 8과 [113p] 유니브 문제 풀기 전반', hours: 2.0, done: false }
+                  ]
+                },
+                {
+                  date: '12/12 (토)',
+                  status: '진행예정',
+                  note: '카페 알바 후 저녁 집중 (4.3h)',
+                  tasks: [
+                    { subject: '인공지능의 이해', text: '[인공지능의 이해] 8과 [113p] 마무리(1.0h) + 9과 [71p] 유니브 풀기(2.0h)', hours: 3.0, done: false },
+                    { subject: '경제성장과 경기변동', text: '[경제성장과 경기변동] 19 기출 나머지 1.3h 마무리', hours: 1.3, done: false }
+                  ]
+                },
+                {
+                  date: '12/13 (일)',
+                  status: '진행예정',
+                  note: '내일(12/14) 인공지능 시험 전날 최종 점검',
+                  tasks: [
+                    { subject: '인공지능의 이해', text: '[인공지능의 이해] 10과 [58p] 유니브 문제 풀기(1.5h) + 전 범위 최종 점검(1.0h)', hours: 2.5, done: false },
+                    { subject: '미시2', text: '[미시2] 9과 이론 복습 및 연습문제 풀이', hours: 2.0, done: false }
+                  ]
+                }
+              ]
+            },
+            {
+              title: '3주차 · 기말고사 시험 주간 & 기초수학 집중 (12/14 ~ 12/18)',
+              leadingLabels: [],
+              trailingLabels: ['12/19 (토) 종강', '12/20 (일) 휴식'],
+              days: [
+                {
+                  date: '12/14 (월)',
+                  status: '시험일',
+                  isExam: true,
+                  examTitle: '시험: 인공지능의 이해 (15:00)',
+                  note: '시험 후 12/16 3과목 대비 집중',
+                  tasks: [
+                    { subject: '경제성장과 경기변동', text: '[경제성장과 경기변동] 18 기출 전반부 풀이', hours: 2.0, done: false },
+                    { subject: '스페인어', text: '[스페인어] 13~17과 문법·어휘 1차 총복습', hours: 1.5, done: false }
+                  ]
+                },
+                {
+                  date: '12/15 (화)',
+                  status: '시험전날',
+                  note: '내일(12/16) 3과목 연속 시험 최종 점검일',
+                  tasks: [
+                    { subject: '경제성장과 경기변동', text: '[경제성장과 경기변동] 18 기출 후반부 완료(2.0h) + 4개년 요약(0.5h)', hours: 2.5, done: false },
+                    { subject: '스페인어', text: '[스페인어] 13~17과 동사 변화·작문 최종 암기', hours: 1.5, done: false },
+                    { subject: '미시2', text: '[미시2] 6~9과 핵심 그래프·풀이 공식 최종 확인', hours: 1.0, done: false }
+                  ]
+                },
+                {
+                  date: '12/16 (수)',
+                  status: '시험 3과목',
+                  isExam: true,
+                  examTitle: '시험: 스페인어(10:30) · 경제성장과 경기변동(13:30) · 미시2(15:00)',
+                  note: '3과목 시험 종료 후 기초수학 집중 시작',
+                  tasks: [
+                    { subject: '인문사회기초수학', text: '[인문사회기초수학] 10과(1.5h) + 9과(1.5h) 학습 및 문제 풀이', hours: 3.0, done: false }
+                  ]
+                },
+                {
+                  date: '12/17 (목)',
+                  status: '시험전날',
+                  note: '인문사회기초수학(12/18 09:00 예상) 올인 데이',
+                  tasks: [
+                    { subject: '인문사회기초수학', text: '[인문사회기초수학] 8과(1.5h) + 7과(1.5h) 학습 및 문제 풀이', hours: 3.0, done: false },
+                    { subject: '인문사회기초수학', text: '[인문사회기초수학] 6-1과(1.5h) + 6과(1.5h) 완강 및 총복습', hours: 3.0, done: false }
+                  ]
+                },
+                {
+                  date: '12/18 (금)',
+                  status: '시험종료',
+                  isExam: true,
+                  examTitle: '시험: 인문사회기초수학 (09:00 예상)',
+                  note: '2026-2 기말고사 전체 완주!',
+                  tasks: [
+                    { subject: '기타', text: '2026-2 기말고사 전체 완주! 수고한 나에게 보상하기 🎉', hours: 0.0, done: false }
+                  ]
+                }
+              ]
+            }
+          ]
+        };
+      }
+
+      var state = loadState();
+
+      function loadState() {
+        try {
+          var raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            var parsed = JSON.parse(raw);
+            if (parsed && Array.isArray(parsed.weeks) && parsed.weeks.length > 0) {
+              return parsed;
+            }
+          }
+        } catch (err) {
+          // Ignore storage error and use default state
+        }
+        return createDefaultData();
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (err) {
+          // Ignore quota/sandbox error
+        }
+      }
+
+      function formatHours(val) {
+        var n = parseFloat(val);
+        if (isNaN(n) || n < 0) n = 0;
+        return n.toFixed(1) + 'h';
+      }
+
+      function parseHoursInput(str) {
+        var cleaned = String(str || '').replace(/[^0-9.]/g, '');
+        var n = parseFloat(cleaned);
+        return isNaN(n) || n < 0 ? 0 : Math.round(n * 10) / 10;
+      }
+
+      function syncThemeUI() {
+        var isMinimal = state.theme === 'minimal';
+        document.body.classList.toggle('minimal-theme', isMinimal);
+        var slider = document.getElementById('btnThemeSlider');
+        if (slider) {
+          slider.setAttribute('aria-checked', isMinimal ? 'true' : 'false');
+        }
+      }
+
+      function syncViewButtons() {
+        var btnCal = document.getElementById('btnViewCalendar');
+        var btnAg = document.getElementById('btnViewAgenda');
+        if (btnCal && btnAg) {
+          btnCal.classList.toggle('active', state.viewMode === 'calendar');
+          btnAg.classList.toggle('active', state.viewMode === 'agenda');
+        }
+      }
+
+      function syncFilterButtons() {
+        var btns = document.querySelectorAll('#filterBar .filter-btn');
+        btns.forEach(function (btn) {
+          btn.classList.toggle('active', btn.getAttribute('data-filter') === state.filter);
+        });
+      }
+
+      function renderDashboardStats() {
+        var total = 0;
+        var done = 0;
+        var subjectMap = {};
+
+        TRACKED_SUBJECTS.forEach(function (s) {
+          subjectMap[s] = { done: 0, total: 0 };
+        });
+
+        state.weeks.forEach(function (week) {
+          week.days.forEach(function (day) {
+            day.tasks.forEach(function (task) {
+              var h = parseFloat(task.hours) || 0;
+              total += h;
+              if (task.done) done += h;
+              if (subjectMap[task.subject]) {
+                subjectMap[task.subject].total += h;
+                if (task.done) subjectMap[task.subject].done += h;
+              }
+            });
+          });
+        });
+
+        var remain = Math.max(0, total - done);
+        var pct = total > 0 ? Math.round((done / total) * 100) : 0;
+
+        document.getElementById('doneHoursText').textContent = formatHours(done);
+        document.getElementById('remainHoursText').textContent = formatHours(remain);
+        document.getElementById('totalHoursText').textContent = formatHours(total);
+        document.getElementById('overallPctText').textContent = pct + '%';
+        document.getElementById('overallProgressBar').style.width = pct + '%';
+
+        var grid = document.getElementById('subjectProgressGrid');
+        grid.innerHTML = '';
+
+        TRACKED_SUBJECTS.forEach(function (subj) {
+          var info = subjectMap[subj];
+          var styleInfo = SUBJECT_STYLES[subj] || SUBJECT_STYLES['기타'];
+          var sPct = info.total > 0 ? Math.round((info.done / info.total) * 100) : 0;
+
+          var card = document.createElement('div');
+          card.className = 'rounded-xl border-2 p-2.5 ' + styleInfo.badge;
+          card.innerHTML =
+            '<div class="flex items-center justify-between text-xs font-extrabold">' +
+              '<span>' + styleInfo.short + '</span>' +
+              '<span>' + sPct + '%</span>' +
+            '</div>' +
+            '<div class="text-[11px] font-medium mt-0.5">' + info.done.toFixed(1) + ' / ' + info.total.toFixed(1) + 'h</div>' +
+            '<div class="w-full h-1.5 rounded-full bg-white/90 border border-black/15 overflow-hidden mt-1.5">' +
+              '<div class="h-full transition-all duration-300 ' + styleInfo.bar + '" style="width:' + sPct + '%"></div>' +
+            '</div>';
+          grid.appendChild(card);
+        });
+      }
+
+      function renderKeroBoard() {
+        var container = document.getElementById('keroSlotsContainer');
+        var slider = document.getElementById('keroSizeSlider');
+        var sizeLabel = document.getElementById('keroSizeLabel');
+        var memoBox = document.getElementById('cheerMemoBox');
+
+        var size = parseInt(state.keroSize, 10) || 92;
+        slider.value = size;
+        sizeLabel.textContent = size + 'px';
+
+        if (document.activeElement !== memoBox) {
+          memoBox.textContent = state.memo || '';
+        }
+
+        container.innerHTML = '';
+        for (var i = 0; i < 3; i++) {
+          (function (idx) {
+            var slot = document.createElement('div');
+            slot.className = 'kero-slot';
+            slot.style.width = size + 'px';
+            slot.style.height = size + 'px';
+            slot.title = '클릭하여 케로 사진 업로드';
+
+            var fileInput = document.createElement('input');
+            fileInput.type = 'file';
+            fileInput.accept = 'image/*';
+            fileInput.className = 'hidden';
+
+            fileInput.addEventListener('change', function (e) {
+              var file = e.target.files && e.target.files[0];
+              if (!file) return;
+              var reader = new FileReader();
+              reader.onload = function () {
+                state.keroImages[idx] = reader.result;
+                saveState();
+                renderKeroBoard();
+              };
+              reader.readAsDataURL(file);
+            });
+
+            slot.addEventListener('click', function () {
+              fileInput.click();
+            });
+
+            var imgSrc = state.keroImages && state.keroImages[idx];
+            if (imgSrc) {
+              var img = document.createElement('img');
+              img.src = imgSrc;
+              img.alt = '케로 사진 ' + (idx + 1);
+              img.className = 'w-full h-full object-cover block';
+              slot.appendChild(img);
+
+              var overlay = document.createElement('div');
+              overlay.className = 'kero-slot-overlay';
+              overlay.innerHTML = '<span>사진 변경</span>';
+
+              var delImgBtn = document.createElement('button');
+              delImgBtn.type = 'button';
+              delImgBtn.className = 'px-2 py-0.5 rounded-full bg-rose-600 text-white text-[10px] font-bold';
+              delImgBtn.textContent = '비우기';
+              delImgBtn.addEventListener('click', function (ev) {
+                ev.stopPropagation();
+                state.keroImages[idx] = '';
+                saveState();
+                renderKeroBoard();
+              });
+              overlay.appendChild(delImgBtn);
+              slot.appendChild(overlay);
+            } else {
+              var ph = document.createElement('div');
+              ph.className = 'p-1 text-[11px] font-bold leading-tight';
+              ph.innerHTML = '+ 사진 ' + (idx + 1) + '<br/><span class="text-[10px] font-normal opacity-80">클릭 업로드</span>';
+              slot.appendChild(ph);
+            }
+
+            slot.appendChild(fileInput);
+            container.appendChild(slot);
+          })(i);
+        }
+      }
+
+      function buildDayCard(day, wIdx, dIdx) {
+        var card = document.createElement('article');
+        card.className = 'day-card';
+
+        var dayHours = day.tasks.reduce(function (acc, t) {
+          return acc + (parseFloat(t.hours) || 0);
+        }, 0);
+
+        var allDone = day.tasks.length > 0 && day.tasks.every(function (t) {
+          return !!t.done;
+        });
+
+        if (day.isExam) {
+          card.classList.add('state-exam');
+        } else if (day.isRest && day.tasks.length === 0) {
+          card.classList.add('state-rest');
+        } else if (allDone) {
+          card.classList.add('state-done');
+        }
+
+        // Filter dimming
+        if (state.filter !== 'ALL') {
+          var matchTask = day.tasks.some(function (t) {
+            return t.subject === state.filter;
+          });
+          var matchExam = day.examTitle && day.examTitle.indexOf(state.filter) !== -1;
+          if (!matchTask && !matchExam) {
+            card.classList.add('dimmed');
+          }
+        }
+
+        var topWrap = document.createElement('div');
+
+        // Header row: Date + Hours + Status badge
+        var headerRow = document.createElement('div');
+        headerRow.className = 'flex items-center justify-between gap-1 pb-1.5 mb-2 border-b border-black/10';
+
+        var dateLabel = document.createElement('span');
+        dateLabel.className = 'font-display text-sm sm:text-base';
+        dateLabel.textContent = day.date;
+
+        var rightMeta = document.createElement('div');
+        rightMeta.className = 'flex items-center gap-1.5';
+
+        var hrsLabel = document.createElement('span');
+        hrsLabel.className = 'text-xs font-extrabold';
+        hrsLabel.textContent = formatHours(dayHours);
+
+        var badge = document.createElement('span');
+        badge.className = 'text-[10px] font-extrabold px-2 py-0.5 rounded-full border whitespace-nowrap';
+        if (day.isExam) {
+          badge.className += ' bg-rose-600 text-white border-rose-700';
+          badge.textContent = day.status || '시험일';
+        } else if (day.isRest && day.tasks.length === 0) {
+          badge.className += ' bg-slate-200 text-slate-700 border-slate-300';
+          badge.textContent = day.status || '미진행(이월)';
+        } else if (allDone) {
+          badge.className += ' bg-emerald-100 text-emerald-800 border-emerald-300';
+          badge.textContent = '완료';
+        } else {
+          badge.className += ' theme-sub theme-accent-text';
+          badge.textContent = day.status === '완료' ? '진행중' : (day.status || '진행예정');
+        }
+
+        if (state.theme === 'minimal') {
+          badge.className = 'text-[10px] font-extrabold px-2 py-0.5 rounded-full border border-black whitespace-nowrap ' +
+            (day.isExam ? 'bg-black text-white' : 'bg-white text-black');
+        }
+
+        rightMeta.appendChild(hrsLabel);
+        rightMeta.appendChild(badge);
+        headerRow.appendChild(dateLabel);
+        headerRow.appendChild(rightMeta);
+        topWrap.appendChild(headerRow);
+
+        // Exam title banner
+        if (day.examTitle) {
+          var examBanner = document.createElement('div');
+          examBanner.className = state.theme === 'minimal'
+            ? 'text-[11px] font-extrabold px-2 py-1 rounded-lg border border-black bg-white text-black mb-2 leading-snug'
+            : 'text-[11px] font-extrabold px-2 py-1 rounded-lg border border-rose-300 bg-rose-100 text-rose-900 mb-2 leading-snug';
+          examBanner.contentEditable = 'true';
+          examBanner.textContent = day.examTitle;
+          examBanner.addEventListener('blur', function () {
+            state.weeks[wIdx].days[dIdx].examTitle = examBanner.textContent.trim();
+            saveState();
+          });
+          topWrap.appendChild(examBanner);
+        }
+
+        // Daily note
+        if (day.note !== undefined) {
+          var noteBox = document.createElement('div');
+          noteBox.className = state.theme === 'minimal'
+            ? 'text-[11px] px-2 py-1 rounded-md border border-dashed border-black mb-2'
+            : 'text-[11px] theme-muted-text bg-black/[0.03] px-2 py-1 rounded-md mb-2';
+          noteBox.contentEditable = 'true';
+          noteBox.textContent = day.note;
+          noteBox.addEventListener('blur', function () {
+            state.weeks[wIdx].days[dIdx].note = noteBox.textContent.trim();
+            saveState();
+          });
+          topWrap.appendChild(noteBox);
+        }
+
+        // Task list
+        var taskList = document.createElement('div');
+        taskList.className = 'space-y-1.5';
+
+        if (day.tasks.length === 0) {
+          var emptySlot = document.createElement('div');
+          emptySlot.className = 'text-center text-[11px] theme-muted-text py-3 px-2 rounded-lg border border-dashed theme-surface';
+          emptySlot.textContent = '공부 미진행 (0h) · 이후 일정으로 이월됨';
+          taskList.appendChild(emptySlot);
+        } else {
+          day.tasks.forEach(function (task, tIdx) {
+            var item = document.createElement('div');
+            item.className = 'task-card-item';
+            if (state.filter !== 'ALL' && task.subject !== state.filter) {
+              item.classList.add('dimmed-task');
+            }
+
+            var cb = document.createElement('input');
+            cb.type = 'checkbox';
+            cb.checked = !!task.done;
+            cb.className = 'mt-0.5 w-3.5 h-3.5 cursor-pointer flex-shrink-0 ' +
+              (state.theme === 'minimal' ? 'accent-black' : 'accent-amber-500');
+            cb.addEventListener('change', function () {
+              state.weeks[wIdx].days[dIdx].tasks[tIdx].done = cb.checked;
+              saveState();
+              renderAll();
+            });
+
+            var contentCol = document.createElement('div');
+            contentCol.className = 'flex-1 min-w-0';
+
+            var metaLine = document.createElement('div');
+            metaLine.className = 'flex items-center justify-between gap-1 mb-0.5';
+
+            var styleInfo = SUBJECT_STYLES[task.subject] || SUBJECT_STYLES['기타'];
+            var subjChip = document.createElement('span');
+            subjChip.className = 'text-[10px] font-extrabold px-1.5 py-0.5 rounded border ' + styleInfo.badge;
+            subjChip.textContent = styleInfo.short;
+
+            var rightCtrls = document.createElement('div');
+            rightCtrls.className = 'flex items-center gap-1';
+
+            var hrsChip = document.createElement('span');
+            hrsChip.className = 'text-[10px] font-extrabold px-1.5 py-0.5 rounded border theme-surface cursor-text';
+            hrsChip.contentEditable = 'true';
+            hrsChip.title = '클릭하여 시간 수정';
+            hrsChip.textContent = formatHours(task.hours);
+            hrsChip.addEventListener('keydown', function (e) {
+              if (e.key === 'Enter') {
+                e.preventDefault();
+                hrsChip.blur();
+              }
+            });
+            hrsChip.addEventListener('blur', function () {
+              var parsed = parseHoursInput(hrsChip.textContent);
+              state.weeks[wIdx].days[dIdx].tasks[tIdx].hours = parsed;
+              saveState();
+              renderAll();
+            });
+
+            var delBtn = document.createElement('button');
+            delBtn.type = 'button';
+            delBtn.className = 'text-xs font-bold text-stone-400 hover:text-rose-600 px-0.5 no-print';
+            delBtn.title = '항목 삭제';
+            delBtn.textContent = '✕';
+            delBtn.addEventListener('click', function () {
+              state.weeks[wIdx].days[dIdx].tasks.splice(tIdx, 1);
+              saveState();
+              renderAll();
+            });
+
+            rightCtrls.appendChild(hrsChip);
+            rightCtrls.appendChild(delBtn);
+            metaLine.appendChild(subjChip);
+            metaLine.appendChild(rightCtrls);
+
+            var descEl = document.createElement('div');
+            descEl.className = 'text-xs leading-snug break-keep ' + (task.done ? 'line-through opacity-55' : '');
+            descEl.contentEditable = 'true';
+            descEl.textContent = task.text;
+            descEl.addEventListener('keydown', function (e) {
+              if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                descEl.blur();
+              }
+            });
+            descEl.addEventListener('blur', function () {
+              state.weeks[wIdx].days[dIdx].tasks[tIdx].text = descEl.textContent.trim();
+              saveState();
+            });
+
+            contentCol.appendChild(metaLine);
+            contentCol.appendChild(descEl);
+
+            item.appendChild(cb);
+            item.appendChild(contentCol);
+            taskList.appendChild(item);
+          });
+        }
+
+        topWrap.appendChild(taskList);
+        card.appendChild(topWrap);
+
+        // Card Footer: Subject Selector + Add Task Button
+        var footer = document.createElement('div');
+        footer.className = 'mt-2.5 pt-2 border-t border-black/10 flex items-center justify-between gap-1 no-print';
+
+        var select = document.createElement('select');
+        select.className = 'text-[11px] border rounded-md px-1.5 py-0.5 theme-surface max-w-[115px] cursor-pointer';
+        select.setAttribute('aria-label', '과목 선택');
+        Object.keys(SUBJECT_STYLES).forEach(function (subjKey) {
+          var opt = document.createElement('option');
+          opt.value = subjKey;
+          opt.textContent = SUBJECT_STYLES[subjKey].short;
+          select.appendChild(opt);
+        });
+
+        var addBtn = document.createElement('button');
+        addBtn.type = 'button';
+        addBtn.className = 'text-[11px] font-extrabold theme-accent-text px-2 py-0.5 rounded-md hover:opacity-75 whitespace-nowrap';
+        addBtn.textContent = '+ 일정 추가';
+        addBtn.addEventListener('click', function () {
+          var chosen = select.value || '기타';
+          var prefix = chosen === '기타' ? '' : '[' + chosen + '] ';
+          state.weeks[wIdx].days[dIdx].tasks.push({
+            subject: chosen,
+            text: prefix + '새 학습 항목 (클릭하여 수정)',
+            hours: 1.0,
+            done: false
+          });
+          saveState();
+          renderAll();
+        });
+
+        footer.appendChild(select);
+        footer.appendChild(addBtn);
+        card.appendChild(footer);
+
+        return card;
+      }
+
+      function renderScheduleWeeks() {
+        var root = document.getElementById('scheduleRoot');
+        root.innerHTML = '';
+
+        var isCalendar = state.viewMode === 'calendar';
+        var weekdays = ['월 (MON)', '화 (TUE)', '수 (WED)', '목 (THU)', '금 (FRI)', '토 (SAT)', '일 (SUN)'];
+
+        state.weeks.forEach(function (week, wIdx) {
+          var sec = document.createElement('section');
+          sec.className = 'theme-surface border-2 rounded-2xl p-4';
+
+          var weekTotal = 0;
+          var weekDone = 0;
+          week.days.forEach(function (d) {
+            d.tasks.forEach(function (t) {
+              var h = parseFloat(t.hours) || 0;
+              weekTotal += h;
+              if (t.done) weekDone += h;
+            });
+          });
+
+          var header = document.createElement('div');
+          header.className = 'flex flex-wrap items-center justify-between gap-2 pb-2.5 mb-3 border-b-2 border-amber-200/70';
+          header.innerHTML =
+            '<h3 class="font-display text-base sm:text-lg theme-accent-text">' + week.title + '</h3>' +
+            '<span class="text-xs font-extrabold theme-muted-text">주간 진행: ' + weekDone.toFixed(1) + 'h / ' + weekTotal.toFixed(1) + 'h</span>';
+          sec.appendChild(header);
+
+          if (isCalendar) {
+            var wdRow = document.createElement('div');
+            wdRow.className = 'hidden xl:grid xl:grid-cols-7 gap-2.5 mb-2 text-center text-xs font-extrabold';
+            weekdays.forEach(function (wd, idx) {
+              var cell = document.createElement('div');
+              cell.className = idx >= 5
+                ? 'py-1.5 rounded-lg border theme-sub theme-accent-text'
+                : 'py-1.5 rounded-lg border theme-surface theme-muted-text';
+              cell.textContent = wd;
+              wdRow.appendChild(cell);
+            });
+            sec.appendChild(wdRow);
+          }
+
+          var grid = document.createElement('div');
+          grid.className = isCalendar
+            ? 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-7 gap-2.5 items-stretch'
+            : 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 items-stretch';
+
+          if (isCalendar && Array.isArray(week.leadingLabels)) {
+            week.leadingLabels.forEach(function (lbl) {
+              var emptyBefore = document.createElement('div');
+              emptyBefore.className = 'hidden xl:flex items-center justify-center rounded-2xl border-2 border-dashed theme-surface p-3 text-xs theme-muted-text opacity-60 text-center';
+              emptyBefore.textContent = lbl;
+              grid.appendChild(emptyBefore);
+            });
+          }
+
+          week.days.forEach(function (day, dIdx) {
+            grid.appendChild(buildDayCard(day, wIdx, dIdx));
+          });
+
+          if (isCalendar && Array.isArray(week.trailingLabels)) {
+            week.trailingLabels.forEach(function (lbl) {
+              var emptyAfter = document.createElement('div');
+              emptyAfter.className = 'hidden xl:flex items-center justify-center rounded-2xl border-2 border-dashed theme-surface p-3 text-xs theme-muted-text opacity-60 text-center';
+              emptyAfter.textContent = lbl;
+              grid.appendChild(emptyAfter);
+            });
+          }
+
+          sec.appendChild(grid);
+          root.appendChild(sec);
+        });
+      }
+
+      function renderAll() {
+        syncThemeUI();
+        syncViewButtons();
+        syncFilterButtons();
+        renderDashboardStats();
+        renderKeroBoard();
+        renderScheduleWeeks();
+      }
+
+      function initEvents() {
+        // Theme Toggle Pill Slider
+        document.getElementById('btnThemeSlider').addEventListener('click', function () {
+          state.theme = state.theme === 'kero' ? 'minimal' : 'kero';
+          saveState();
+          renderAll();
+        });
+
+        // View Mode Toggle
+        document.getElementById('btnViewCalendar').addEventListener('click', function () {
+          state.viewMode = 'calendar';
+          saveState();
+          syncViewButtons();
+          renderScheduleWeeks();
+        });
+
+        document.getElementById('btnViewAgenda').addEventListener('click', function () {
+          state.viewMode = 'agenda';
+          saveState();
+          syncViewButtons();
+          renderScheduleWeeks();
+        });
+
+        // Subject Filter Buttons
+        document.getElementById('filterBar').addEventListener('click', function (e) {
+          var btn = e.target.closest('.filter-btn');
+          if (!btn) return;
+          state.filter = btn.getAttribute('data-filter') || 'ALL';
+          saveState();
+          syncFilterButtons();
+          renderScheduleWeeks();
+        });
+
+        // Kero Image Size Slider
+        document.getElementById('keroSizeSlider').addEventListener('input', function (e) {
+          state.keroSize = parseInt(e.target.value, 10) || 92;
+          saveState();
+          renderKeroBoard();
+        });
+
+        // Cheer Memo Auto-save
+        var memoBox = document.getElementById('cheerMemoBox');
+        memoBox.addEventListener('blur', function () {
+          state.memo = memoBox.textContent;
+          saveState();
+        });
+
+        // Print
+        document.getElementById('btnPrint').addEventListener('click', function () {
+          window.print();
+        });
+
+        // Reset Confirmation Modal
+        var resetModal = document.getElementById('resetModal');
+        document.getElementById('btnOpenReset').addEventListener('click', function () {
+          resetModal.classList.remove('hidden');
+          resetModal.classList.add('flex');
+        });
+        document.getElementById('btnCancelReset').addEventListener('click', function () {
+          resetModal.classList.add('hidden');
+          resetModal.classList.remove('flex');
+        });
+        resetModal.addEventListener('click', function (e) {
+          if (e.target === resetModal) {
+            resetModal.classList.add('hidden');
+            resetModal.classList.remove('flex');
+          }
+        });
+        document.getElementById('btnConfirmReset').addEventListener('click', function () {
+          state = createDefaultData();
+          saveState();
+          resetModal.classList.add('hidden');
+          resetModal.classList.remove('flex');
+          renderAll();
+        });
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', function () {
+          initEvents();
+          renderAll();
+        });
+      } else {
+        initEvents();
+        renderAll();
+      }
+    })();
+  </script>
+</body>
+</html>
